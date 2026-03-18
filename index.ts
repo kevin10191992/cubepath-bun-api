@@ -1,9 +1,14 @@
 import { handleChat } from "./src/routes/chat";
+import { join } from "path";
 
 const server = Bun.serve({
-  port: process.env.PORT || 3000,
+  port: 3000,
   async fetch(req) {
     const url = new URL(req.url);
+
+    if (url.pathname === "/") {
+      return new Response(Bun.file(join(import.meta.dir, "public/index.html")));
+    }
 
     if (url.pathname === "/health") {
       return Response.json({ status: "ok" });
